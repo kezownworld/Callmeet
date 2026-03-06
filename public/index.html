@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CallMeet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="landing-page">
+
+  <!-- Nav -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="logo-box"><i class="fas fa-video"></i></div>
+      <span class="logo-text">Call<span class="accent">Meet</span></span>
+    </div>
+    <div class="nav-right">
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#" class="nav-link btn-pill" id="nav-join">Join Meeting</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <main class="hero">
+    <div class="hero-left">
+      <div class="hero-tag"><i class="fas fa-bolt"></i> Free • Unlimited • No Downloads</div>
+      <h1>Video Meetings<br><span class="gradient-text">Made Simple</span></h1>
+      <p class="hero-sub">Connect with anyone, anywhere. Crystal-clear video, real-time chat, screen sharing & more –
+        all from your browser.</p>
+
+      <div class="hero-btns">
+        <button class="btn btn-primary" id="new-meeting-btn">
+          <i class="fas fa-plus"></i> New Meeting
+        </button>
+        <div class="join-bar">
+          <div class="join-input-wrap">
+            <i class="fas fa-keyboard"></i>
+            <input type="text" id="join-code" placeholder="Enter meeting code" maxlength="8" autocomplete="off">
+          </div>
+          <button class="btn btn-ghost" id="join-btn" disabled>Join</button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><strong>256-bit</strong><span>ENCRYPTION</span></div>
+        <div class="stat"><strong>HD</strong><span>VIDEO QUALITY</span></div>
+        <div class="stat"><strong>∞</strong><span>FREE MEETINGS</span></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="preview-card">
+        <div class="preview-topbar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span>Team Standup</span>
+        </div>
+        <div class="preview-grid">
+          <div class="pv-tile active">
+            <div class="pv-ava" style="background:#667eea;"><i class="fas fa-user"></i></div><span>You</span>
+          </div>
+          <div class="pv-tile">
+            <div class="pv-ava" style="background:#f5576c;"><i class="fas fa-user"></i></div><span>Alice</span>
+          </div>
+          <div class="pv-tile">
+            <div class="pv-ava" style="background:#4facfe;"><i class="fas fa-user"></i></div><span>Bob</span>
+          </div>
+          <div class="pv-tile">
+            <div class="pv-ava" style="background:#43e97b;"><i class="fas fa-user"></i></div><span>Carol</span>
+          </div>
+        </div>
+        <div class="preview-ctrls">
+          <div class="pv-c"><i class="fas fa-microphone"></i></div>
+          <div class="pv-c"><i class="fas fa-video"></i></div>
+          <div class="pv-c red"><i class="fas fa-phone-slash"></i></div>
+          <div class="pv-c"><i class="fas fa-desktop"></i></div>
+          <div class="pv-c"><i class="fas fa-comment"></i></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <h2>Everything You Need</h2>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon" style="background:linear-gradient(135deg,#667eea,#764ba2);"><i class="fas fa-video"></i>
+        </div>
+        <h3>HD Video</h3>
+        <p>Crystal-clear video with adaptive quality.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:linear-gradient(135deg,#f093fb,#f5576c);"><i
+            class="fas fa-desktop"></i></div>
+        <h3>Screen Sharing</h3>
+        <p>Share your screen with one click.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:linear-gradient(135deg,#4facfe,#00f2fe);"><i
+            class="fas fa-comments"></i></div>
+        <h3>Live Chat</h3>
+        <p>Send messages in real-time during meetings.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:linear-gradient(135deg,#43e97b,#38f9d7);"><i
+            class="fas fa-shield-halved"></i></div>
+        <h3>Secure</h3>
+        <p>Encrypted peer-to-peer connections.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Name Modal -->
+  <div class="overlay" id="name-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Join Meeting</h2>
+        <button class="close-btn" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label>Your Name</label>
+        <input type="text" id="user-name" class="field" placeholder="Enter your name" maxlength="30" autocomplete="off">
+        <div class="cam-box">
+          <video id="preview-video" autoplay muted playsinline></video>
+          <div class="cam-off" id="preview-placeholder">
+            <i class="fas fa-video-slash"></i>
+            <span>Camera preview</span>
+          </div>
+          <div class="cam-btns">
+            <button class="cam-toggle on" id="preview-mic-btn"><i class="fas fa-microphone"></i></button>
+            <button class="cam-toggle on" id="preview-cam-btn"><i class="fas fa-video"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-primary btn-block" id="enter-meeting-btn" disabled>
+          <i class="fas fa-arrow-right"></i> Enter Meeting
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/landing.js"></script>
+</body>
+
+</html>

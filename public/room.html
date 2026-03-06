@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CallMeet – Meeting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="room-page">
+
+  <!-- Name Entry (shown if user hasn't entered name yet) -->
+  <div class="waiting-screen" id="name-screen">
+    <div class="waiting-card" style="max-width:400px;">
+      <div class="logo-box" style="margin:0 auto 16px;"><i class="fas fa-video"></i></div>
+      <h2>Enter Your Name</h2>
+      <p style="margin-bottom:18px;">Enter your name to request to join this meeting</p>
+      <input type="text" id="room-name-input" class="field" placeholder="Your name" maxlength="30" autocomplete="off"
+        style="margin-bottom:14px;text-align:center;">
+      <button class="btn btn-primary btn-block" id="room-name-btn" disabled><i class="fas fa-arrow-right"></i>
+        Continue</button>
+    </div>
+  </div>
+
+  <!-- Waiting Room Screen -->
+  <div class="waiting-screen" id="waiting-screen" style="display:none;">
+    <div class="waiting-card">
+      <div class="spinner"></div>
+      <h2>Waiting for the host</h2>
+      <p>You'll join when the host lets you in</p>
+    </div>
+  </div>
+
+  <!-- Denied Screen -->
+  <div class="waiting-screen" id="denied-screen" style="display:none;">
+    <div class="waiting-card">
+      <i class="fas fa-ban denied-icon"></i>
+      <h2>Request Denied</h2>
+      <p>The host did not let you in</p>
+      <a href="/" class="btn btn-primary" style="margin-top:16px;">Go Back</a>
+    </div>
+  </div>
+
+  <!-- Main Room (hidden until admitted) -->
+  <div class="room-wrap" id="room-wrap" style="display:none;">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="tb-left">
+        <div class="logo-box sm"><i class="fas fa-video"></i></div>
+        <span class="logo-text sm">Call<span class="accent">Meet</span></span>
+        <span class="divider"></span>
+        <span class="room-id" id="meeting-id-display"></span>
+        <button class="tb-btn" id="copy-meeting-id" title="Copy invite link"><i class="fas fa-link"></i></button>
+      </div>
+      <div class="tb-center">
+        <span class="timer" id="meeting-timer">00:00</span>
+      </div>
+      <div class="tb-right">
+        <button class="tb-btn" id="theme-toggle" title="Toggle theme"><i class="fas fa-moon"></i></button>
+        <button class="tb-btn active" id="gallery-view-btn" title="Gallery"><i class="fas fa-th-large"></i></button>
+        <button class="tb-btn" id="speaker-view-btn" title="Speaker"><i class="fas fa-expand"></i></button>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <div class="room-body">
+      <div class="video-area" id="video-area">
+        <div class="video-grid" id="video-grid">
+          <div class="vtile" id="local-tile" data-uid="local">
+            <video id="local-video" autoplay muted playsinline></video>
+            <div class="vtile-ava" id="local-avatar" style="display:none;"><span id="local-avatar-letter">Y</span></div>
+            <div class="vtile-bar">
+              <span class="vtile-name" id="local-name">You</span>
+              <span class="vtile-mic" id="local-mic-indicator" style="display:none;"><i
+                  class="fas fa-microphone-slash"></i></span>
+            </div>
+            <div class="vtile-hand" id="hand-local" style="display:none;">✋</div>
+            <button class="flip-cam-btn" id="flip-cam-btn" title="Flip camera"><i
+                class="fas fa-camera-rotate"></i></button>
+          </div>
+          <div class="thumb-row" id="thumb-row"></div>
+        </div>
+      </div>
+
+      <!-- Side Panel -->
+      <aside class="sidepanel" id="side-panel" style="display:none;">
+        <div class="sp-tabs">
+          <button class="sp-tab active" id="tab-chat"><i class="fas fa-comment"></i> Chat <span class="dot"
+              id="chat-badge" style="display:none;">0</span></button>
+          <button class="sp-tab" id="tab-participants"><i class="fas fa-users"></i> People <span class="dot"
+              id="participants-count">1</span></button>
+          <button class="sp-tab" id="tab-waiting" style="display:none;"><i class="fas fa-clock"></i> Waiting <span
+              class="dot waiting-dot" id="waiting-count">0</span></button>
+        </div>
+        <div class="sp-content" id="chat-panel">
+          <div class="chat-msgs" id="chat-messages">
+            <div class="chat-empty"><i class="fas fa-comments"></i>
+              <p>No messages yet</p>
+            </div>
+          </div>
+          <div class="chat-input-bar">
+            <button class="attach-btn" id="attach-btn" title="Attach file"><i class="fas fa-paperclip"></i></button>
+            <input type="file" id="file-input" style="display:none;" accept="image/*,.pdf,.doc,.docx,.txt,.zip">
+            <input type="text" id="chat-input" class="field" placeholder="Type a message..." maxlength="500"
+              autocomplete="off">
+            <button class="send-btn" id="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+          </div>
+        </div>
+        <div class="sp-content" id="participants-panel" style="display:none;">
+          <div class="ppl-list" id="participants-list"></div>
+        </div>
+        <div class="sp-content" id="waiting-panel" style="display:none;">
+          <div class="waiting-header">Pending Approval</div>
+          <div class="waiting-list" id="waiting-list">
+            <div class="chat-empty" id="waiting-empty"><i class="fas fa-check-circle"></i>
+              <p>No one is waiting</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Controls -->
+    <footer class="controlbar">
+      <div class="ctrl-section">
+        <button class="ctrl on" id="mic-btn" title="Mic"><i class="fas fa-microphone"></i><span>Mic</span></button>
+        <button class="ctrl on" id="cam-btn" title="Camera"><i class="fas fa-video"></i><span>Camera</span></button>
+        <button class="ctrl" id="screen-share-btn" title="Share Screen"><i
+            class="fas fa-desktop"></i><span>Share</span></button>
+      </div>
+      <div class="ctrl-section">
+        <button class="ctrl" id="hand-btn" title="Raise Hand"><i class="fas fa-hand"></i><span>Hand</span></button>
+        <button class="ctrl" id="reaction-btn" title="React"><i
+            class="fas fa-face-smile"></i><span>React</span></button>
+        <button class="ctrl" id="chat-btn" title="Chat"><i class="fas fa-comment"></i><span>Chat</span><span
+            class="ctrl-dot" id="chat-control-badge" style="display:none;">0</span></button>
+        <button class="ctrl" id="participants-btn" title="People"><i
+            class="fas fa-users"></i><span>People</span></button>
+      </div>
+      <div class="ctrl-section">
+        <button class="ctrl leave-btn" id="leave-btn"><i class="fas fa-phone-slash"></i><span>Leave</span></button>
+      </div>
+      <div class="react-picker" id="reactions-picker" style="display:none;">
+        <button class="re" data-emoji="👍">👍</button>
+        <button class="re" data-emoji="👏">👏</button>
+        <button class="re" data-emoji="😂">😂</button>
+        <button class="re" data-emoji="❤️">❤️</button>
+        <button class="re" data-emoji="🎉">🎉</button>
+        <button class="re" data-emoji="🔥">🔥</button>
+      </div>
+    </footer>
+
+    <!-- Host approval notifications -->
+    <div class="approval-stack" id="approval-stack"></div>
+
+    <!-- Share Link Modal -->
+    <div class="overlay" id="share-modal" style="display:none;">
+      <div class="modal">
+        <div class="modal-head">
+          <h2><i class="fas fa-share-nodes"></i> Share Meeting</h2>
+          <button class="close-btn" id="share-modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p class="share-desc">Share this link with others to invite them to your meeting.</p>
+          <div class="share-link-box">
+            <input type="text" class="field share-link" id="share-link-input" readonly>
+            <button class="btn btn-primary copy-share" id="copy-share-btn"><i class="fas fa-copy"></i> Copy</button>
+          </div>
+          <div class="share-code">
+            <span>Meeting Code:</span>
+            <strong id="share-code-display"></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating reactions & Toasts -->
+  <div class="float-reactions" id="floating-reactions"></div>
+  <div class="toast-wrap" id="toast-container"></div>
+
+  <!-- Leave modal -->
+  <div class="overlay" id="leave-modal" style="display:none;">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2>Leave meeting?</h2>
+      </div>
+      <div class="modal-foot split">
+        <button class="btn btn-ghost" id="cancel-leave">Cancel</button>
+        <button class="btn btn-danger" id="confirm-leave">Leave</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/webrtc.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/room.js"></script>
+</body>
+
+</html>
